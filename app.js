@@ -330,7 +330,7 @@ const S = [
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .95, th: 0, ph: .95 },
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .9, th: .45, ph: .9, auto: .1 },
   { lid: 1, flap: 0, pass: 1, open: 1, scan: 1, cam: () => ({ t: wp(passport, QR_LOCAL), r: 13, th: 0, ph: .95 }) },
-  { lid: 1, flap: 0, pass: 0, open: 0, fit: () => [gift, lid], c: new T.Vector3(0, 15, 0), k: .8, th: -.7, ph: 1.25, auto: .08 },
+  { lid: 0, flap: 0, pass: 0, open: 0, fit: () => [gift], c: new T.Vector3(0, 5.5, 0), k: .9, th: .62, ph: 1.0, auto: .09 },
 ];
 const _bx = new T.Box3(), _sp = new T.Sphere(); let freeTop = 0, freeBot = 0;
 function measure() { const c = document.querySelector('.slide.on .card'); const H = innerHeight; freeTop = 12; let fb = H - 90; if (c) { const r = c.getBoundingClientRect(); if (r.height > 20 && r.top > H * .3) fb = r.top - 10; } freeBot = innerWidth > innerHeight ? H - 20 : fb; }
