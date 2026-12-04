@@ -291,7 +291,7 @@ const passPlan = ctex(Math.round(PW * 80), Math.round(PH * 80), (x, w, h) => { c
     PLOTS.plots.forEach(p => { x.beginPath(); p.poly.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.fillStyle = p.n === 15 ? '#d11f1f' : '#5f7a3a'; x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .025 * s; x.stroke(); }); }
   x.fillStyle = 'rgba(255,255,255,.35)'; rrect(x, cx - 1.25 * s, 8.15 * s, 2.5 * s, 2.5 * s, .15 * s); x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .03 * s; x.stroke();
   if (IMG.qr) x.drawImage(IMG.qr, cx - 1.08 * s, 8.32 * s, 2.16 * s, 2.16 * s);
-  x.textAlign = 'center'; x.fillStyle = '#8a6a40'; x.font = `600 ${.24 * s}px Cairo`; x.fillText('امسح الكود أو قرّب الهاتف من الجواز', cx, 11.75 * s); });
+  x.textAlign = 'center'; x.fillStyle = '#7a5418'; x.font = `700 ${.27 * s}px Cairo`; x.fillText('امسح الرمز… وسافر إلى أرضك', cx, 11.75 * s); });
 const pageM = new T.MeshStandardMaterial({ color: 0xf0e2c4, roughness: .9 });
 const coverEdge = new T.MeshStandardMaterial({ color: 0x4a3226, roughness: .8 });
 const passport = new T.Group(); // origin = center of the closed passport, bottom face at y=0
