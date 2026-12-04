@@ -164,10 +164,12 @@ const plateTex = ctex(1100, 500, (x, w, h) => { brushed(x, w, h); x.strokeStyle 
   x.strokeStyle = '#3a2616'; x.lineWidth = 5; x.beginPath(); x.arc(cx - cr, 396, cr, 0, 7); x.stroke(); x.textAlign = 'center'; x.font = '700 38px "IBM Plex Sans Arabic"'; x.fillText('15', cx - cr, 409); });
 const distTex = ctex(1100, 260, (x, w, h) => { brushed(x, w, h); x.strokeStyle = 'rgba(70,45,20,.55)'; x.lineWidth = 5; rrect(x, 20, 20, w - 40, h - 40, 14); x.stroke();
   x.textAlign = 'center'; x.fillStyle = '#2e1d10'; x.font = '700 76px "Aref Ruqaa"'; x.fillText('من المطار، لين أرضك', w / 2, 118); x.fillStyle = '#4a321e'; x.font = '600 54px "IBM Plex Sans Arabic"'; x.fillText('26 كم — 28 دقيقة بالسيارة', w / 2, 206); });
-function plateMesh(w, d, tex) { const g = new T.Group(); const sh = new T.Shape(); const r = .45; sh.moveTo(-w / 2 + r, -d / 2); sh.lineTo(w / 2 - r, -d / 2); sh.quadraticCurveTo(w / 2, -d / 2, w / 2, -d / 2 + r); sh.lineTo(w / 2, d / 2 - r); sh.quadraticCurveTo(w / 2, d / 2, w / 2 - r, d / 2); sh.lineTo(-w / 2 + r, d / 2); sh.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - r); sh.lineTo(-w / 2, -d / 2 + r); sh.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2);
-  const geo = new T.ExtrudeGeometry(sh, { depth: .15, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2 }); geo.rotateX(-Math.PI / 2);
-  const side = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xcfa95f, metalness: .8, roughness: .35, envMap: envT })); side.castShadow = true; g.add(side);
-  const top = new T.Mesh(new T.PlaneGeometry(w - .02, d - .02).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: tex, color: 0xe2aa4c, roughness: .42, metalness: .3, envMap: envT, envMapIntensity: .2 })); top.position.y = .23; g.add(top); return g; }
+function plateMesh(w, d, tex) { const g = new T.Group(), r = .55, bs = .05, W = w - 2 * bs, D = d - 2 * bs; const sh = new T.Shape();
+  sh.moveTo(-W / 2 + r, -D / 2); sh.lineTo(W / 2 - r, -D / 2); sh.quadraticCurveTo(W / 2, -D / 2, W / 2, -D / 2 + r); sh.lineTo(W / 2, D / 2 - r); sh.quadraticCurveTo(W / 2, D / 2, W / 2 - r, D / 2); sh.lineTo(-W / 2 + r, D / 2); sh.quadraticCurveTo(-W / 2, D / 2, -W / 2, D / 2 - r); sh.lineTo(-W / 2, -D / 2 + r); sh.quadraticCurveTo(-W / 2, -D / 2, -W / 2 + r, -D / 2);
+  const geo = new T.ExtrudeGeometry(sh, { depth: .1, bevelEnabled: true, bevelThickness: .05, bevelSize: bs, bevelSegments: 5, curveSegments: 10 }); geo.rotateX(-Math.PI / 2); geo.translate(0, .05, 0);
+  const side = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xc9a050, metalness: .55, roughness: .38, envMap: envT, envMapIntensity: .45 })); side.castShadow = true; g.add(side);
+  const tg = new T.ShapeGeometry(sh, 10); const uv = tg.attributes.uv, ps = tg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (ps.getX(i) + w / 2) / w, (ps.getY(i) + d / 2) / d); tg.rotateX(-Math.PI / 2);
+  const top = new T.Mesh(tg, new T.MeshStandardMaterial({ map: tex, color: 0xe2aa4c, roughness: .42, metalness: .3, envMap: envT, envMapIntensity: .2 })); top.position.y = .205; g.add(top); return g; }
 
 /* ---------------- the gift ---------------- */
 const gift = new T.Group(); scene.add(gift);
