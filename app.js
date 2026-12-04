@@ -169,7 +169,7 @@ const distTex = ctex(1100, 260, (x, w, h) => { brushed(x, w, h); x.strokeStyle =
 function plateMesh(w, d, tex) { const g = new T.Group(); const sh = new T.Shape(); const r = .45; sh.moveTo(-w / 2 + r, -d / 2); sh.lineTo(w / 2 - r, -d / 2); sh.quadraticCurveTo(w / 2, -d / 2, w / 2, -d / 2 + r); sh.lineTo(w / 2, d / 2 - r); sh.quadraticCurveTo(w / 2, d / 2, w / 2 - r, d / 2); sh.lineTo(-w / 2 + r, d / 2); sh.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - r); sh.lineTo(-w / 2, -d / 2 + r); sh.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2);
   const geo = new T.ExtrudeGeometry(sh, { depth: .15, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2 }); geo.rotateX(-Math.PI / 2);
   const side = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xcfa95f, metalness: .8, roughness: .35, envMap: envT })); side.castShadow = true; g.add(side);
-  const top = new T.Mesh(new T.PlaneGeometry(w - .02, d - .02).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: tex, color: 0xe2aa4c, roughness: .42, metalness: .3, envMap: envT, envMapIntensity: .2 })); top.position.y = .19; g.add(top); return g; }
+  const top = new T.Mesh(new T.PlaneGeometry(w - .02, d - .02).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: tex, color: 0xe2aa4c, roughness: .42, metalness: .3, envMap: envT, envMapIntensity: .2 })); top.position.y = .23; g.add(top); return g; }
 
 /* ---------------- the gift ---------------- */
 const gift = new T.Group(); scene.add(gift);
@@ -330,7 +330,7 @@ const S = [
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .95, th: 0, ph: .95 },
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .9, th: .45, ph: .9, auto: .1 },
   { lid: 1, flap: 0, pass: 1, open: 1, scan: 1, cam: () => ({ t: wp(passport, QR_LOCAL), r: 13, th: 0, ph: .95 }) },
-  { lid: 1, flap: 0, pass: 0, open: 0, fit: () => [gift, lid], c: new T.Vector3(0, 16, 0), k: .8, th: -.7, ph: 1.02, auto: .08 },
+  { lid: 1, flap: 0, pass: 0, open: 0, fit: () => [gift, lid], c: new T.Vector3(0, 15, 0), k: .8, th: -.7, ph: 1.25, auto: .08 },
 ];
 const _bx = new T.Box3(), _sp = new T.Sphere(); let freeTop = 0, freeBot = 0;
 function measure() { const c = document.querySelector('.slide.on .card'); const H = innerHeight; freeTop = 12; let fb = H - 90; if (c) { const r = c.getBoundingClientRect(); if (r.height > 20 && r.top > H * .3) fb = r.top - 10; } freeBot = innerWidth > innerHeight ? H - 20 : fb; }
