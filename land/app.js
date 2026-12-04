@@ -814,7 +814,12 @@ function frame() {
 })();
 
 let welcomed = false;
-function welcome() { const mb = $('#menuBtn'); if (!welcomed) { welcomed = true; const w = $('#welcome'); setTimeout(() => w.classList.add('on'), 500); setTimeout(() => w.classList.remove('on'), 4600); setTimeout(() => mb.classList.add('on'), 1600); } else mb.classList.add('on'); }
+function welcome() { const mb = $('#menuBtn'); if (!welcomed) { welcomed = true; const w = $('#welcome'); setTimeout(() => w.classList.add('on'), 500); setTimeout(() => w.classList.remove('on'), 4600); setTimeout(() => mb.classList.add('on'), 1600); setTimeout(swipeHint, 5200); } else mb.classList.add('on'); }
 $('#menuBtn').addEventListener('click', () => setSheet('full'));
 $('#shClose').addEventListener('click', () => setSheet('closed'));
+
+function swipeHint() { const h = $('#swipeHint'), hand = $('#shHand'); if (!h || performance.now() - lastTouch < 1200) return; h.classList.add('on'); const az0 = orbitGoal.az, t0 = performance.now(), D = 4200;
+  const step = () => { const t = (performance.now() - t0) / D; if (t >= 1 || performance.now() - lastTouch < 300) { h.classList.remove('on'); hand.style.transform = ''; return; }
+    const sw = Math.sin(t * Math.PI * 2 * 1.5) * Math.min(1, t * 6) * Math.min(1, (1 - t) * 6); hand.style.transform = `translateX(${sw * 60}px) rotate(${sw * -8}deg)`; orbitGoal.az = az0 - sw * .32; requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
 }

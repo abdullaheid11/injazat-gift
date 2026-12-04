@@ -317,7 +317,7 @@ setBar(92);
 /* ---------------- slides ---------------- */
 const wp = (o, v) => { o.updateMatrixWorld(true); return o.localToWorld(v ? v.clone() : new T.Vector3()); };
 const S = [
-  { lid: 0, flap: 0, pass: 0, fit: () => [gift], k: .78, th: .62, ph: 1.02, auto: .07 },
+  { lid: 0, flap: 0, pass: 0, fit: () => [gift], c: new T.Vector3(0, 5.5, 0), k: .9, th: .62, ph: 1.0, auto: .09 },
   { lid: 0, flap: 0, pass: 0, fit: () => [lid], k: .78, th: .1, ph: .5 },
   { lid: 1, flap: 0, pass: 0, fit: () => [lid], k: .6, th: 0, ph: 1.3 },
   { lid: 1, flap: 0, pass: 0, fit: () => [namePlate], k: .8, th: 0, ph: .58, swing: .3 },
@@ -330,12 +330,12 @@ const S = [
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .95, th: 0, ph: .95 },
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .9, th: .45, ph: .9, auto: .1 },
   { lid: 1, flap: 0, pass: 1, open: 1, scan: 1, cam: () => ({ t: wp(passport, QR_LOCAL), r: 13, th: 0, ph: .95 }) },
-  { lid: 1, flap: 0, pass: 0, open: 0, fit: () => [gift, lid], k: .78, th: -.7, ph: 1.02, auto: .06 },
+  { lid: 1, flap: 0, pass: 0, open: 0, fit: () => [gift, lid], c: new T.Vector3(0, 10, 0), k: 1.0, th: -.7, ph: 1.02, auto: .08 },
 ];
 const _bx = new T.Box3(), _sp = new T.Sphere(); let freeTop = 0, freeBot = 0;
 function measure() { const c = document.querySelector('.slide.on .card'); const H = innerHeight; freeTop = 12; let fb = H - 90; if (c) { const r = c.getBoundingClientRect(); if (r.height > 20 && r.top > H * .3) fb = r.top - 10; } freeBot = innerWidth > innerHeight ? H - 20 : fb; }
 function fitGoal(s) { if (s.cam) return s.cam(); _bx.makeEmpty(); s.fit().forEach(o => { o.updateMatrixWorld(true); _bx.expandByObject(o); }); _bx.getBoundingSphere(_sp);
-  const t = _sp.center.clone(); if (s.up) t.y += s.up * .3, t.z -= s.up; const rad = _sp.radius * s.k + (s.up || 0);
+  const t = s.c ? s.c.clone() : _sp.center.clone(); if (s.up) t.y += s.up * .3, t.z -= s.up; const rad = _sp.radius * s.k + (s.up || 0);
   const H = innerHeight, W = innerWidth, A = Math.max(120, freeBot - freeTop), half = camera.fov * Math.PI / 360;
   const tv = Math.tan(half) * A / H, wFrac = W > H ? .55 : .94, thz = Math.tan(half) * camera.aspect * wFrac; const ang = Math.atan(Math.min(tv, thz));
   return { t, r: rad / Math.sin(ang), th: s.th, ph: s.ph }; }
