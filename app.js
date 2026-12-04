@@ -286,7 +286,7 @@ const passPlan = ctex(Math.round(PW * 80), Math.round(PH * 80), (x, w, h) => { c
     const ax = PLOTS.axis, ang = -Math.atan2(ax[1], ax[0]); const cxm = (x0 + x1) / 2, czm = (z0 + z1) / 2;
     const tr = ([a, b]) => { const dx = a - cxm, dz = b - czm; return [dx * Math.cos(ang) - dz * Math.sin(ang), dx * Math.sin(ang) + dz * Math.cos(ang)]; };
     let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; PLOTS.plots.forEach(p => p.poly.forEach(q => { const [u, v] = tr(q); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }));
-    const k = Math.min(6.6 * s / (u1 - u0), 3.6 * s / (v1 - v0)), ox = cx, oy = 5.9 * s; const P = q => { const [u, v] = tr(q); return [ox + (u - (u0 + u1) / 2) * k, oy + (v - (v0 + v1) / 2) * k]; };
+    const k = Math.min(6.6 * s / (u1 - u0), 3.6 * s / (v1 - v0)), ox = cx, oy = 5.9 * s; const P = q => { const [u, v] = tr(q); return [ox - (u - (u0 + u1) / 2) * k, oy - (v - (v0 + v1) / 2) * k]; };
     PLOTS.outlines.forEach(o => { x.beginPath(); o.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.strokeStyle = '#4a3020'; x.lineWidth = .16 * s; x.stroke(); });
     PLOTS.plots.forEach(p => { x.beginPath(); p.poly.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.fillStyle = p.n === 15 ? '#d11f1f' : '#5f7a3a'; x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .025 * s; x.stroke(); }); }
   x.fillStyle = 'rgba(255,255,255,.35)'; rrect(x, cx - 1.25 * s, 8.15 * s, 2.5 * s, 2.5 * s, .15 * s); x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .03 * s; x.stroke();
