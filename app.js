@@ -289,9 +289,9 @@ const passPlan = ctex(Math.round(PW * 80), Math.round(PH * 80), (x, w, h) => { c
     const k = Math.min(6.6 * s / (u1 - u0), 3.6 * s / (v1 - v0)), ox = cx, oy = 5.9 * s; const P = q => { const [u, v] = tr(q); return [ox - (u - (u0 + u1) / 2) * k, oy - (v - (v0 + v1) / 2) * k]; };
     PLOTS.outlines.forEach(o => { x.beginPath(); o.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.strokeStyle = '#4a3020'; x.lineWidth = .16 * s; x.stroke(); });
     PLOTS.plots.forEach(p => { x.beginPath(); p.poly.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.fillStyle = p.n === 15 ? '#d11f1f' : '#5f7a3a'; x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .025 * s; x.stroke(); }); }
-  x.fillStyle = 'rgba(255,255,255,.35)'; rrect(x, cx - 1.25 * s, 8.15 * s, 2.5 * s, 2.5 * s, .15 * s); x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .03 * s; x.stroke();
-  if (IMG.qr) x.drawImage(IMG.qr, cx - 1.08 * s, 8.32 * s, 2.16 * s, 2.16 * s);
-  x.textAlign = 'center'; x.fillStyle = '#7a5418'; x.font = `700 ${.27 * s}px Cairo`; x.fillText('امسح الرمز… وسافر إلى أرضك', cx, 11.75 * s); });
+  x.fillStyle = 'rgba(255,255,255,.35)'; rrect(x, cx - 1.25 * s, 8.6 * s, 2.5 * s, 2.5 * s, .15 * s); x.fill(); x.strokeStyle = '#c2a060'; x.lineWidth = .03 * s; x.stroke();
+  if (IMG.qr) x.drawImage(IMG.qr, cx - 1.08 * s, 8.77 * s, 2.16 * s, 2.16 * s);
+  x.textAlign = 'center'; x.fillStyle = '#7a5418'; x.font = `700 ${.36 * s}px Cairo`; x.fillText('امسح الرمز… وسافر إلى أرضك', cx, 11.82 * s); });
 const pageM = new T.MeshStandardMaterial({ color: 0xf0e2c4, roughness: .9 });
 const coverEdge = new T.MeshStandardMaterial({ color: 0x4a3226, roughness: .8 });
 const passport = new T.Group(); // origin = center of the closed passport, bottom face at y=0
@@ -305,7 +305,7 @@ const pCover = new T.Mesh(new T.BoxGeometry(PW, .1, PH), [coverEdge, coverEdge, 
 gift.add(passport);
 const PASS_HOME = new T.Vector3(SX(PAS.X), yS - .2, SZ(PAS.Y) + (zF + zR) / 2);
 const PASS_FLOAT = new T.Vector3(-1, 21, 13);
-const QR_LOCAL = new T.Vector3(0, .41, (8.15 + 1.25) - PH / 2); // on the left page (block top)
+const QR_LOCAL = new T.Vector3(0, .41, (8.6 + 1.25) - PH / 2); // on the left page (block top)
 // sparkles
 const spark = (() => { const n = 160, p = new Float32Array(n * 3), seeds = []; const r = rng(12); for (let i = 0; i < n; i++) seeds.push([r() * 6.28, r() * 3.14, 4 + r() * 10, r()]);
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); const tex = ctex(64, 64, (x) => { const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(.3, 'rgba(255,210,130,.6)'); gr.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
