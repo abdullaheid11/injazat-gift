@@ -125,36 +125,34 @@ async function relief(n) { await loadScript('models/' + n + '_r.js'); const d = 
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   const top = new T.Mesh(g, new T.MeshStandardMaterial({ map: im ? tex : null, color: im ? 0xffffff : 0x68724d, roughness: .78, metalness: 0 })); top.castShadow = top.receiveShadow = true;
   const wg = new T.BufferGeometry(); wg.setAttribute('position', new T.BufferAttribute(new Float32Array(wall), 3)); wg.computeVertexNormals();
-  const wm = new T.Mesh(wg, new T.MeshStandardMaterial({ color: 0xc9a24a, metalness: .85, roughness: .32, envMap: envT, side: T.DoubleSide })); wm.castShadow = true; wm.userData.wall = true;
+  const wm = new T.Mesh(wg, new T.MeshStandardMaterial({ color: 0x59613f, metalness: 0, roughness: .85, side: T.DoubleSide })); wm.castShadow = true; wm.userData.wall = true;
   const grp = new T.Group(); grp.add(top, wm); grp.userData.size = new T.Vector3((maxx - minx) * k, zmax * k, (maxy - miny) * k); delete window.REL[n]; return grp; }
 const [route, bos] = await Promise.all([relief('route'), relief('bos')]); setBar(70);
 
 /* ---------------- face & step textures ---------------- */
 // face (flap) 36.4 x faceLen ; canvas top = hinge (back)
 const FX = X => X - IW / 2, FZ = Y => Y - faceLen / 2;
-const MAP = { X: 11.2, Y: 8.4 }, NAMEP = { X: 27.4, Y: 11.6 }, DISTP = { X: 11.2, Y: 16.8 };
-const faceTex = ctex(Math.round(IW * PX), Math.round(faceLen * PX), (x, w, h) => { const s = PX; weave(x, w, h, INN);
-  const ms = route.userData.size; const mw = ms.x, md = ms.z;
-  x.fillStyle = 'rgba(0,0,0,.4)'; x.filter = `blur(${.45 * s}px)`; x.fillRect((MAP.X - mw / 2 + .1) * s, (MAP.Y - md / 2 + .3) * s, mw * s, md * s);
-  rrect(x, (NAMEP.X - 5.5) * s, (NAMEP.Y - 2.3) * s, 11 * s, 5 * s, .5 * s); x.fill(); rrect(x, (DISTP.X - 5.5) * s, (DISTP.Y - 1.1) * s, 11 * s, 2.6 * s, .5 * s); x.fill(); x.filter = 'none';
-  x.strokeStyle = gold(x, 0, 0, w, h); x.lineWidth = .06 * s; rrect(x, (MAP.X - mw / 2 - .45) * s, (MAP.Y - md / 2 - .45) * s, (mw + .9) * s, (md + .9) * s, .35 * s); x.stroke();
-  img(x, IMG.logoMark_gold, NAMEP.X * s, 3.7 * s, 4 * s);   goldText(x, 'إنجازات المستقبل العقارية', NAMEP.X * s, 7.25 * s, `700 ${.95 * s}px Cairo`, .95 * s);
-  x.fillStyle = gold(x, 0, 0, w, 0); x.fillRect((NAMEP.X - 6.5) * s, 7.9 * s, 13 * s, .035 * s); });
+const BOS = { X: 10.8, Y: 9.4 }, NAMEP = { X: 27.4, Y: 11.6 };
+const faceTex = ctex(Math.round(IW * PX), Math.round(faceLen * PX), () => { });
+function drawFace(sil) { const x = faceTex.x, w = faceTex.c.width, h = faceTex.c.height, s = PX; weave(x, w, h, INN);
+  x.fillStyle = 'rgba(0,0,0,.4)'; x.filter = `blur(${.45 * s}px)`; rrect(x, (NAMEP.X - 5.5) * s, (NAMEP.Y - 2.3) * s, 11 * s, 5 * s, .5 * s); x.fill(); x.filter = 'none';
+  if (sil) goldContour(x, w, h, s, sil, BOS);
+  goldText(x, 'البوسنة والهرسك', 4.6 * s, 16.2 * s, `800 ${1.0 * s}px Cairo`, 1.0 * s); goldText(x, 'قلب أوروبا الأخضر', 4.6 * s, 17.4 * s, `600 ${.6 * s}px Cairo`, .6 * s);
+  img(x, IMG.logoMark_gold, NAMEP.X * s, 3.7 * s, 4 * s); goldText(x, 'إنجازات المستقبل العقارية', NAMEP.X * s, 7.25 * s, `700 ${.95 * s}px Cairo`, .95 * s);
+  x.fillStyle = gold(x, 0, 0, w, 0); x.fillRect((NAMEP.X - 6.5) * s, 7.9 * s, 13 * s, .035 * s); faceTex.tex.needsUpdate = true; }
+function goldContour(x, w, h, s, sil, P) { const off = document.createElement('canvas'); off.width = w; off.height = h; const o = off.getContext('2d');
+  const dot = (r, col) => { o.fillStyle = col; o.beginPath(); for (let i = 0; i < sil.length; i += 2) { const px = (P.X + sil[i]) * s, py = (P.Y + sil[i + 1]) * s; o.moveTo(px + r, py); o.arc(px, py, r, 0, 7); } o.fill(); };
+  dot(.5 * s, '#000'); o.globalCompositeOperation = 'destination-out'; dot(.44 * s, '#000'); o.globalCompositeOperation = 'source-in'; o.fillStyle = gold(o, 0, 0, w, h); o.fillRect(0, 0, w, h); o.globalCompositeOperation = 'source-over'; x.drawImage(off, 0, 0); }
+drawFace(null);
 const stepD = zF - zR;
-const BOS = { X: 10.8, Y: 9.6 }, PAS = { X: 27.6, Y: 8.8 };
-const stepC = ctex(Math.round(IW * PX), Math.round(stepD * PX), () => { });
-function drawStep(silhouette) { const x = stepC.x, w = stepC.c.width, h = stepC.c.height, s = PX; weave(x, w, h, INN);
-  if (silhouette) { // gold contour around the country, from the model's footprint
-    const off = document.createElement('canvas'); off.width = w; off.height = h; const o = off.getContext('2d');
-    const dot = (r, col) => { o.fillStyle = col; o.beginPath(); for (let i = 0; i < silhouette.length; i += 2) { const px = (BOS.X + silhouette[i]) * s, py = (BOS.Y + silhouette[i + 1]) * s; o.moveTo(px + r, py); o.arc(px, py, r, 0, 7); } o.fill(); };
-    
-    dot(.5 * s, '#000'); o.globalCompositeOperation = 'destination-out'; dot(.44 * s, '#000'); o.globalCompositeOperation = 'source-in'; o.fillStyle = gold(o, 0, 0, w, h); o.fillRect(0, 0, w, h); o.globalCompositeOperation = 'source-over'; x.drawImage(off, 0, 0); }
-  goldText(x, 'البوسنة والهرسك', 5.4 * s, 15.6 * s, `800 ${1.05 * s}px Cairo`, 1.05 * s); goldText(x, 'قلب أوروبا الأخضر', 5.4 * s, 16.9 * s, `600 ${.62 * s}px Cairo`, .62 * s);
-  x.fillStyle = 'rgba(0,0,0,.45)'; x.filter = `blur(${.3 * s}px)`; rrect(x, (PAS.X - 4.5) * s, (PAS.Y - 6.3) * s, 9 * s, 12.7 * s, .5 * s); x.fill(); x.filter = 'none';
+const MAP = { X: 10.6, Y: 7.6 }, DISTP = { X: 10.6, Y: 16.3 }, PAS = { X: 27.6, Y: 8.8 };
+const stepC = ctex(Math.round(IW * PX), Math.round(stepD * PX), (x, w, h) => { const s = PX; weave(x, w, h, INN);
+  const ms = route.userData.size, mw = ms.x, md = ms.z;
+  x.fillStyle = 'rgba(0,0,0,.42)'; x.filter = `blur(${.45 * s}px)`; x.fillRect((MAP.X - mw / 2 + .1) * s, (MAP.Y - md / 2 + .3) * s, mw * s, md * s);
+  rrect(x, (DISTP.X - 5.5) * s, (DISTP.Y - 1.1) * s, 11 * s, 2.6 * s, .5 * s); x.fill();
+  rrect(x, (PAS.X - 4.5) * s, (PAS.Y - 6.3) * s, 9 * s, 12.7 * s, .5 * s); x.fillStyle = 'rgba(0,0,0,.45)'; x.fill(); x.filter = 'none';
   x.strokeStyle = gold(x, 0, 0, w, h); x.lineWidth = .05 * s; rrect(x, (PAS.X - 5.25) * s, (PAS.Y - 7.05) * s, 10.5 * s, 14.1 * s, .6 * s); x.stroke(); rrect(x, (PAS.X - 5.6) * s, (PAS.Y - 7.4) * s, 11.2 * s, 14.8 * s, .75 * s); x.stroke();
-  goldText(x, 'أرضك معك أينما كنت', PAS.X * s, (PAS.Y + 9.4) * s, `800 ${.95 * s}px Cairo`, .95 * s);
-  stepC.tex.needsUpdate = true; }
-drawStep(null);
+  goldText(x, 'أرضك معك أينما كنت', PAS.X * s, (PAS.Y + 9.4) * s, `800 ${.95 * s}px Cairo`, .95 * s); });
 
 // plates
 function brushed(x, w, h) { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#b88f48'); g.addColorStop(.35, '#e3c37f'); g.addColorStop(.6, '#cfa95f'); g.addColorStop(1, '#b48a44'); x.fillStyle = g; x.fillRect(0, 0, w, h); const R = rng(9); x.globalAlpha = .07; for (let i = 0; i < h; i += 2) { x.fillStyle = R() > .5 ? '#fff' : '#5a4020'; x.fillRect(0, i, w, 1); } x.globalAlpha = 1; }
@@ -197,18 +195,18 @@ const COMP = { mab: new T.Vector3(-9.6, 0, zB + 9.6), oud: new T.Vector3(.6, 0, 
 const step = new T.Group(); step.position.set(0, yS, (zF + zR) / 2); gift.add(step);
 { const p = new T.Mesh(new T.PlaneGeometry(IW, stepD).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: stepC.tex, roughness: .95 })); p.position.y = .01; p.receiveShadow = true; step.add(p); }
 const SX = X => X - IW / 2, SZ = Y => Y - stepD / 2;
-bos.position.set(SX(BOS.X), .01, SZ(BOS.Y)); step.add(bos);
-// footprint of Bosnia for the gold contour
-{ const pts = []; const v = new T.Vector3(); bos.updateMatrixWorld(true); const inv = new T.Matrix4().copy(bos.matrixWorld).invert(); bos.traverse(o => { if (o.isMesh && o.userData.wall) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 7) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); pts.push(v.x, v.z); } } }); drawStep(pts); }
+route.position.set(SX(MAP.X), .01, SZ(MAP.Y)); step.add(route);
 
 // flap (slanted face) hinged at the back
 const flapPivot = new T.Group(); flapPivot.position.set(0, yT, zB); gift.add(flapPivot);
 const flap = new T.Group(); flap.rotation.x = SL; flapPivot.add(flap);
 { const board = new T.Mesh(new T.BoxGeometry(IW, .4, faceLen), [innerM, innerM, new T.MeshStandardMaterial({ map: faceTex.tex, roughness: .95 }), innerM, innerM, innerM]); board.position.set(0, -.2, faceLen / 2); board.castShadow = board.receiveShadow = true; flap.add(board); }
-route.position.set(FX(MAP.X), 0, FZ(MAP.Y) + faceLen / 2); flap.add(route);
+bos.position.set(FX(BOS.X), 0, FZ(BOS.Y) + faceLen / 2); flap.add(bos);
+// footprint of Bosnia for the gold contour on the face
+{ const pts = []; const v = new T.Vector3(); flap.updateMatrixWorld(true); const inv = new T.Matrix4().copy(bos.matrixWorld).invert(); bos.traverse(o => { if (o.isMesh && o.userData.wall) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 7) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); pts.push(v.x, v.z); } } }); drawFace(pts); }
 const namePlate = plateMesh(11, 5, plateTex.tex); namePlate.position.set(FX(NAMEP.X), 0, FZ(NAMEP.Y) + faceLen / 2); flap.add(namePlate);
 const showcase = new T.Group(); { const a = plateMesh(11, 5, plateTex.tex), b = plateMesh(11, 2.6, distTex.tex); a.position.z = -2.2; b.position.z = 2.6; showcase.add(a, b); showcase.scale.setScalar(.001); showcase.visible = false; }
-const distPlate = plateMesh(11, 2.6, distTex.tex); showcase.position.set(0, 22, 8); showcase.rotation.x = .62; gift.add(showcase); distPlate.position.set(FX(DISTP.X), 0, FZ(DISTP.Y) + faceLen / 2); flap.add(distPlate);
+const distPlate = plateMesh(11, 2.6, distTex.tex); showcase.position.set(0, 22, 8); showcase.rotation.x = .62; gift.add(showcase); distPlate.position.set(SX(DISTP.X), 0, SZ(DISTP.Y)); step.add(distPlate);
 
 // lid
 const lidPivot = new T.Group(); lidPivot.position.set(0, HB, -BD / 2); gift.add(lidPivot);
@@ -321,11 +319,11 @@ const S = [
   { lid: 0, flap: 0, pass: 0, fit: () => [lid], k: .78, th: .1, ph: .5 },
   { lid: 1, flap: 0, pass: 0, fit: () => [lid], k: .6, th: 0, ph: 1.3 },
   { lid: 1, flap: 0, pass: 0, fit: () => [namePlate], k: .8, th: 0, ph: .58, swing: .3 },
-  { lid: 1, flap: 0, pass: 0, fit: () => [route, distPlate], k: .95, th: .2, ph: .78 },
+  { lid: 1, flap: 0, pass: 0, fit: () => [bos], k: 1.0, th: .1, ph: .7 },
   { lid: 1, flap: 1, pass: 0, fit: () => [incense], k: 1.1, th: -.2, ph: .72 },
   { lid: 1, flap: 1, pass: 0, fit: () => [oud], k: 1.35, th: .15, ph: .7 },
   { lid: 1, flap: 1, pass: 0, fit: () => [mab], k: 1.15, th: .1, ph: .72 },
-  { lid: 1, flap: 0, pass: 0, fit: () => [bos], k: 1.0, th: .1, ph: .6 },
+  { lid: 1, flap: 0, pass: 0, fit: () => [route, distPlate], k: .95, th: .2, ph: .78 },
   { lid: 1, flap: 0, pass: 1, open: 0, fit: () => [passport], k: 1.3, th: 0, ph: .95 },
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .95, th: 0, ph: .95 },
   { lid: 1, flap: 0, pass: 1, open: 1, fit: () => [passport], k: .9, th: .45, ph: .9, auto: .1 },
