@@ -353,7 +353,7 @@ function go(i) { i = clamp(i, 0, N - 1); if (i === cur) return; const from = cur
   $('#bPrev').disabled = i === 0; $('#bNext').disabled = i === N - 1;
   autoTh = 0; document.body.classList.toggle('pass', i >= 9 && i <= 11);
   scanTimers.forEach(clearTimeout); scanTimers = []; document.body.classList.remove('scan', 'scanned', 'web');
-  if (S[i].scan) { const f = $('#webF'); if (!f.getAttribute('src')) f.src = 'land/index.html'; scanTimers.push(setTimeout(() => document.body.classList.add('scan'), 1100), setTimeout(() => document.body.classList.add('scanned'), 2400), setTimeout(() => { document.body.classList.remove('scan', 'scanned'); document.body.classList.add('web'); }, 3400)); }
+  if (S[i].scan) { const f = $('#webF'); if (!f.getAttribute('src')) f.src = 'land/index.html?v=' + Date.now(); scanTimers.push(setTimeout(() => document.body.classList.add('scan'), 1100), setTimeout(() => document.body.classList.add('scanned'), 2400), setTimeout(() => { document.body.classList.remove('scan', 'scanned'); document.body.classList.add('web'); }, 3400)); }
   if (i === 9 && from < 9) burstT = performance.now();
 }
 let burstT = -1; let uTh = 0, uPh = 0, drag = null;
