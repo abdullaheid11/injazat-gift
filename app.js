@@ -151,7 +151,8 @@ const stepC = ctex(Math.round(IW * PX), Math.round(stepD * PX), (x, w, h) => { c
   x.fillStyle = 'rgba(0,0,0,.42)'; x.filter = `blur(${.45 * s}px)`; x.fillRect((MAP.X - mw / 2 + .1) * s, (MAP.Y - md / 2 + .3) * s, mw * s, md * s);
   rrect(x, (DISTP.X - 5.5) * s, (DISTP.Y - 1.1) * s, 11 * s, 2.6 * s, .5 * s); x.fill();
   rrect(x, (PAS.X - 4.5) * s, (PAS.Y - 6.3) * s, 9 * s, 12.7 * s, .5 * s); x.fillStyle = 'rgba(0,0,0,.45)'; x.fill(); x.filter = 'none';
-  x.strokeStyle = gold(x, 0, 0, w, h); x.lineWidth = .05 * s; rrect(x, (PAS.X - 5.25) * s, (PAS.Y - 7.05) * s, 10.5 * s, 14.1 * s, .6 * s); x.stroke(); rrect(x, (PAS.X - 5.6) * s, (PAS.Y - 7.4) * s, 11.2 * s, 14.8 * s, .75 * s); x.stroke();
+  x.strokeStyle = gold(x, 0, 0, w, h); x.lineWidth = .06 * s; rrect(x, (PAS.X - 5.3) * s, (PAS.Y - 7.1) * s, 10.6 * s, 14.2 * s, .6 * s); x.stroke();
+  rrect(x, (MAP.X - mw / 2 - .45) * s, (MAP.Y - md / 2 - .45) * s, (mw + .9) * s, (md + .9) * s, .35 * s); x.stroke();
   goldText(x, 'أرضك معك أينما كنت', PAS.X * s, (PAS.Y + 9.4) * s, `800 ${.95 * s}px Cairo`, .95 * s); });
 
 // plates
